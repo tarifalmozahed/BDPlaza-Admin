@@ -6,6 +6,7 @@ import {
     CheckCircle, User, Store, Calendar, CreditCard,
     ArrowUpRight, Mail, Phone, Info, MapPin, ChevronLeft, ChevronRight
 } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { DeleteConfirm } from "@/app/shared/DeleteConfirm";
 import { OrderApproveModal } from "@/app/shared/OrderApproveModal";
 
@@ -24,6 +25,7 @@ interface Order {
 
 
 export default function PendingOrdersPage() {
+    const router = useRouter();
     // --- UI State ---
     const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
     const [isViewDrawerOpen, setIsViewDrawerOpen] = useState(false);
@@ -321,6 +323,9 @@ export default function PendingOrdersPage() {
 
         setIsApproveModalOpen(false);
         setIsViewDrawerOpen(false);
+
+        // Redirect to Order List page
+        router.push("/orders/list");
     };
 
     // --- Delete ---
