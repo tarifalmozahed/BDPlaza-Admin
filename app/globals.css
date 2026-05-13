@@ -1,0 +1,261 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Urbanist", var(--font-urbanist), system-ui, sans-serif;
+  --font-mono: var(--font-inter), monospace;
+  --font-heading: "Urbanist", var(--font-urbanist), sans-serif;
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.02), 0 4px 6px -1px rgba(0, 0, 0, 0.04);
+}
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.56 0.22 262);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.56 0.22 262);
+  --radius: 0.75rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+  
+  /* Admin Legacy Token Mappings */
+  --color-brand: var(--primary);
+  --color-brand-hover: oklch(0.50 0.22 262);
+  --color-brand-light: oklch(0.96 0.05 262);
+  --color-brand-muted: oklch(0.56 0.22 262 / 0.1);
+  --color-bg-base: oklch(0.985 0 0);
+  --color-surface: var(--background);
+  --color-surface-hover: var(--secondary);
+  --color-sidebar-bg: var(--sidebar);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-text-primary: var(--foreground);
+  --color-text-secondary: var(--muted-foreground);
+  --color-text-muted: oklch(0.6 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  body { @apply bg-background text-foreground antialiased; margin: 0; }
+  html { @apply font-sans; }
+  
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
+
+@layer components {
+  .enterprise-page { @apply space-y-5; }
+  .enterprise-title { @apply text-2xl font-semibold tracking-tight text-foreground; }
+  .enterprise-subtitle { @apply mt-1 text-sm text-muted-foreground; }
+  .enterprise-toolbar { @apply flex flex-wrap items-center justify-between gap-3 border-b border-border p-4; }
+  .enterprise-table-card { @apply overflow-hidden rounded-xl border border-border bg-card shadow-none ring-0; }
+}
+
+/* Sidebar & Navigation Styles (Preserved for compatibility) */
+.sidebar {
+  width: 260px;
+  background: var(--sidebar);
+  border-right: 1px solid var(--sidebar-border);
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  margin: 2px 12px;
+  border-radius: var(--radius-md);
+  color: var(--muted-foreground);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.sidebar-item:hover:not(.active) {
+  background: var(--secondary);
+  color: var(--foreground);
+}
+
+.sidebar-item.active {
+  background: var(--color-brand-light);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.sidebar-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  margin: 2px 12px;
+  border-radius: var(--radius-md);
+  color: var(--muted-foreground);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sidebar-group-header:hover {
+  background: var(--secondary);
+  color: var(--foreground);
+}
+
+.sidebar-nested-container {
+  margin-left: 32px;
+  border-left: 1px solid var(--sidebar-border);
+  padding-left: 4px;
+  margin-top: 2px;
+}
+
+.sidebar-nested-item {
+  display: flex;
+  align-items: center;
+  padding: 8px 16px;
+  margin-right: 12px;
+  border-radius: var(--radius-sm);
+  color: var(--muted-foreground);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.sidebar-nested-item.active {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted-foreground);
+  padding: 24px 28px 8px;
+}
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+}
+
+.badge-success { background: oklch(0.96 0.05 160); color: oklch(0.4 0.15 160); }
+.badge-danger { background: oklch(0.96 0.05 20); color: oklch(0.5 0.2 20); }
+.badge-info { background: oklch(0.96 0.05 240); color: oklch(0.5 0.2 240); }
+
+.btn-primary {
+  @apply inline-flex items-center gap-2 px-4 py-2.5 bg-primary text-white font-semibold rounded-lg transition-all hover:bg-primary/90 active:scale-95 shadow-sm;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center gap-2 px-4 py-2.5 bg-secondary text-foreground font-semibold rounded-lg border border-border transition-all hover:bg-muted active:scale-95;
+  cursor: pointer;
+}
+
+.search-input {
+  @apply w-full h-10 px-4 rounded-lg bg-secondary border border-border text-sm transition-all focus:border-primary focus:bg-background focus:ring-4 focus:ring-primary/10 outline-none;
+}
+
+.data-table-container {
+  @apply overflow-hidden rounded-xl border border-border bg-card shadow-sm;
+}
+
+.data-table-row {
+  @apply transition-colors hover:bg-muted/50;
+}
+
+.custom-scrollbar::-webkit-scrollbar { width: 5px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
